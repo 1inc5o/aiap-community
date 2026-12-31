@@ -104,7 +104,7 @@ Unlike single-prompt wrapper scripts, AIAP 2.0 adopts a production-grade distrib
 - **Multi-Model Gateway & Key Pool Failover**: Anthropic & OpenAI-compatible protocols, lossless streaming passthrough, per-key cooldown rotation, and project-level token/cost accounting.
 - **Version Management & Online Updates (Left Sidebar `System → Version Management`)**:
   - **Community Edition (Free, No License Required)**: Works out of the box with up to **3 Execution Nodes** and a **node capacity cap of 10 per node**, including all core capabilities.
-  - **Internal Edition (Offline Ed25519 Signed License)**: Unlocks unlimited execution nodes, unlimited node capacity, and early-access feature flags, with one-click update checks, SHA-256 verified background downloads, and lossless host upgrades.
+  - **Internal Edition (Frontier Feature Preview — stabilized capabilities are synced back to Community Edition)**: Uses an offline Ed25519 signed license to unlock unlimited nodes/capacity and early-access previews; `Version Management` also provides one-click update checks, SHA-256 verified background downloads, and lossless host upgrades.
 
 ---
 
