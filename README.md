@@ -2,6 +2,8 @@
 
 # AIAP 2.0 — 自主渗透测试与安全研究平台（社区发行版）
 
+**简体中文** | [**English**](README.en.md)
+
 **纯 Go 单二进制 Elden Agent 引擎 · 多角色黑板协同 · 项目内置仿真取证沙箱 · 全流量 MITM 与防泄露中转 · 跨项目经验记忆库**
 
 ![Version](https://img.shields.io/badge/Release-v2.0.0-10B981?style=flat-square)
