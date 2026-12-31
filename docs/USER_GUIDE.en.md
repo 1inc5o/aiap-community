@@ -171,7 +171,7 @@ Located at the bottom of the left sidebar under **System → Version Management*
 - **Community Edition (Default, Free, No License Needed)**:
   - Ready immediately upon installation — **no license key required**.
   - Quota: up to **3 Execution Nodes** and a **node capacity cap of 10 per node**, with full access to the Elden engine, built-in sandbox, MITM traffic capture, vulnerability/fingerprint/knowledge libraries, Copilot, and egress relay.
-- **Internal Edition (Offline Ed25519 Signed License)**:
+- **Internal Edition (Frontier Feature Preview — stabilized capabilities are synced back to Community Edition)**:
   - Copy your instance's **Machine ID** (`本机指纹`) from the Version Management page, then paste your `AIAP1.xxxxx.yyyyy` license string or upload a `.lic` file and click **Verify & Activate** (`验证并激活`).
   - Verified completely offline via embedded Ed25519 public key (no phone-home required). Unlocks unlimited execution nodes, unlimited node capacity, and licensed early-access `features`. Upon expiry, quotas gracefully fall back to Community defaults without losing any data.
 
