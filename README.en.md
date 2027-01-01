@@ -6,14 +6,14 @@
 
 **Pure-Go Single-Binary Elden Agent Engine · Multi-Role Blackboard Coordination · Per-Project Simulation & Forensics Sandbox · Full-Traffic MITM & Leak-Proof Egress Relay · Cross-Project Experience Memory**
 
-![Version](https://img.shields.io/badge/Release-v2.0.0-10B981?style=flat-square)
+![Version](https://img.shields.io/badge/Release-v2.0.1-10B981?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-Linux%20amd64%20(Docker)-00ADD8?style=flat-square)
 ![Engine](https://img.shields.io/badge/Agent%20Engine-Elden%20(Pure%20Go)-F97316?style=flat-square)
 ![Distribution](https://img.shields.io/badge/Distribution-Offline%20Installer-6366F1?style=flat-square)
 
 > This repository is the **official public distribution channel for AIAP 2.0 offline installers** (pure hardened offline installers, built-in knowledge base, and documentation only — no source code is hosted here).
 >
-> 👉 [**Download v2.0.0 Offline Installer (Releases)**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.0) ｜ 📖 [**Complete User Guide (USER_GUIDE.en.md)**](docs/USER_GUIDE.en.md)
+> 👉 [**Download v2.0.1 Offline Installer (Releases)**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.1) ｜ 📖 [**Complete User Guide (USER_GUIDE.en.md)**](docs/USER_GUIDE.en.md)
 
 </div>
 
@@ -49,10 +49,10 @@ Unlike single-prompt wrapper scripts, AIAP 2.0 adopts a production-grade distrib
 </p>
 
 ### 2. Milestone Finding Consolidation + Data-Driven Evidence Cards + Offline Reports
-- **Root-Cause Deduplication & Milestone View**: Consolidates duplicate/same-root-cause findings across write and display layers (collapsed as `+N similar consolidated`) and organizes breakthroughs into **M3 Deep Exploitation & Control → M2 Auth & Boundary Bypass → M1 Exposure & Misconfiguration**, with one-click toggle to the full flat list.
+- **Root-Cause Deduplication & Milestone View**: Organizes findings into **M3 Deep Exploitation & Control → M2 Auth & Boundary Bypass → M1 Exposure & Misconfiguration** with one-click flat-list toggle. HTML reports group by class while preserving full reproduction steps and evidence for every individual finding; write-time checks only reject definite duplicates.
 - **Data-Driven Visual Evidence (No Manual Burp Screenshots Needed)**:
   - Automatically renders **Burp-style dual-pane Request / Response packet cards** from captured traffic (with payload highlighting and 2× PNG export);
-  - Automatically renders **Bash terminal evidence cards** for CLI reproduction steps;
+  - Captures **real sandbox terminal screenshots** (`sandbox-ev cmd` / `run`) instead of drawing terminal cards from prose;
   - Captures **Headless Chromium live screenshots** with `alert/confirm/prompt` interception, verification banners, and highlight boxes for XSS and visual impact, exporting **self-contained offline HTML / Markdown / ZIP pentest reports**.
 
 <p align="center">
@@ -79,8 +79,8 @@ Unlike single-prompt wrapper scripts, AIAP 2.0 adopts a production-grade distrib
   <em>Egress Relay: Built-in mihomo core, automatic failover, network-level leak isolation, and live exit IP probe</em>
 </p>
 
-### 5. 289 Built-in High-Precision Fingerprints + 93 Preloaded Skills + Experience Memory
-- **289 Built-in Fingerprints**: Offline zero-extra-packet fingerprinting over captured traffic covering web servers, API gateways, Java middleware, enterprise OA/ERP suites, DevOps/cloud-native stacks, VPN/bastion/security appliances, databases/BI, and **AI/LLM infrastructure (Ollama, Dify, FastGPT, ComfyUI, vLLM, Ray, One API, etc.)**, compatible with EHole / 0x727 Finger / Wappalyzer JSON imports.
+### 5. 680+ Built-in High-Precision Fingerprints + 93 Preloaded Skills + Experience Memory
+- **680+ Built-in Fingerprints (Node-Side Unified Identification)**: Offline zero-extra-packet fingerprinting once per `host:port` as traffic is stored — covering web servers, API gateways, Java middleware, enterprise OA/ERP suites, DevOps/cloud-native stacks, VPN/bastion/security appliances, databases/BI, and **AI/LLM infrastructure (Ollama, Dify, FastGPT, ComfyUI, vLLM, Ray, One API, etc.)**, supporting icon hashes and non-2xx pages, compatible with EHole / 0x727 Finger / Wappalyzer JSON imports.
 - **PoC Template Library**: Supports online `nuclei-templates` sync and incremental offline bundle imports, protecting custom templates and pushing updates to execution nodes automatically.
 - **93 Out-of-the-Box Security Skills**: Pre-bundled directly inside the installer covering Web/API, cloud-native, containers, CI/CD, mobile, reverse engineering, code auditing, and WAF bypass — automatically seeded on first boot.
 - **Evidence-Verified Experience Memory**: Distills only blackboard-verified methodologies into reusable playbooks partitioned by `redteam / ctf / src / general`, with version history, rollback, and automatic opening-turn seeding.
@@ -112,7 +112,7 @@ Unlike single-prompt wrapper scripts, AIAP 2.0 adopts a production-grade distrib
 
 ```mermaid
 flowchart LR
-    Web["aiap-web<br/>Web Console"] -->|HTTPS / SSE| API["aiap-api<br/>REST · Model Gateway · Embedded Copilot<br/>Vuln DB · 289 Fingerprints · 93 Skills"]
+    Web["aiap-web<br/>Web Console"] -->|HTTPS / SSE| API["aiap-api<br/>REST · Model Gateway · Embedded Copilot<br/>Vuln DB · 680+ Fingerprints · 93 Skills"]
     API --> PG[(PostgreSQL 17)]
     API -->|gRPC| Disp["aiap-dispatcher<br/>Project / Epoch Scheduler<br/>Embedded Storage gRPC"]
     Disp <-->|gRPC BiDi Stream| Node["aiap-node<br/>SQLite Blackboard · Local LLM Proxy<br/>MITM Gateway · Exoskeleton · mihomo<br/>Memory · OOB / Mailbox"]
@@ -132,18 +132,18 @@ flowchart LR
 - **Docker**: Docker Engine `>= 24.0` + Docker Compose v2 plugin
 - **Hardware**: For single-host Control Plane + Execution Node deployment, `>= 8 vCPU`, `>= 16 GB RAM`, and `>= 40 GB` free disk space are recommended
 
-### Download & One-Command Install (`v2.0.0`)
+### Download & One-Command Install (`v2.0.1`)
 
-Download all release artifacts from [**Releases v2.0.0**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.0) (the installer bundles all Control Plane images, the `amd64` Execution Node package, the Elden Worker image, the Forensics Sandbox image, and all 93 security skills):
+Download all release artifacts from [**Releases v2.0.1**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.1) (the installer bundles all Control Plane images, the `amd64` Execution Node package, the Elden Worker image, the Forensics Sandbox image, and all 93 security skills):
 
 ```bash
 # 1. Merge split archives and verify SHA-256 checksums
-cat aiap-control-plane-2.0.0-linux-amd64.tar.gz.part* > aiap-control-plane-2.0.0-linux-amd64.tar.gz
-sha256sum -c SHA256SUMS-2.0.0.txt
+cat aiap-control-plane-2.0.1-linux-amd64.tar.gz.part* > aiap-control-plane-2.0.1-linux-amd64.tar.gz
+sha256sum -c SHA256SUMS-2.0.1.txt
 
 # 2. Extract and run the installer (auto-generates random secrets, initializes DB, and seeds 93 skills)
-tar -xzf aiap-control-plane-2.0.0-linux-amd64.tar.gz
-cd aiap-control-plane-2.0.0-linux-amd64
+tar -xzf aiap-control-plane-2.0.1-linux-amd64.tar.gz
+cd aiap-control-plane-2.0.1-linux-amd64
 ./bin/install.sh
 ```
 
@@ -155,7 +155,7 @@ After installation, follow these 4 steps to launch your first autonomous pentest
 
 > **📖 Recommended Reading**: New users should read the [**AIAP 2.0 User Guide**](docs/USER_GUIDE.en.md), covering model gateways, Sidecar Worker (Copilot) setup, node capacity, target scope & sandbox auth handoff, behavior management, vulnerability/fingerprint/skill/memory libraries, online upgrades, and troubleshooting.
 >
-> **Standalone Knowledge Base Archive**: All 93 skills are pre-bundled and auto-imported by the installer. `aiap-knowledge-base-2.0.0.tar.gz` is provided separately in the Release for upgrading older instances or selective import.
+> **Standalone Knowledge Base Archive**: All 93 skills are pre-bundled and auto-imported by the installer. `aiap-knowledge-base-2.0.1.tar.gz` is provided separately in the Release for upgrading older instances or selective import.
 
 ---
 

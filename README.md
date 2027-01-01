@@ -6,14 +6,14 @@
 
 **纯 Go 单二进制 Elden Agent 引擎 · 多角色黑板协同 · 项目内置仿真取证沙箱 · 全流量 MITM 与防泄露中转 · 跨项目经验记忆库**
 
-![Version](https://img.shields.io/badge/Release-v2.0.0-10B981?style=flat-square)
+![Version](https://img.shields.io/badge/Release-v2.0.1-10B981?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-Linux%20amd64%20(Docker)-00ADD8?style=flat-square)
 ![Engine](https://img.shields.io/badge/Agent%20Engine-Elden%20(Pure%20Go)-F97316?style=flat-square)
 ![Distribution](https://img.shields.io/badge/Distribution-Offline%20Installer-6366F1?style=flat-square)
 
 > 本仓库为 **AIAP 2.0 官方离线安装包公开分发仓库**（仅发布纯净离线安装包、内置知识库与使用文档，不包含平台源码）。
 >
-> 👉 [**下载 v2.0.0 完整离线安装包（Releases）**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.0) ｜ 📖 [**完整用户操作手册（USER_GUIDE.md）**](docs/USER_GUIDE.md)
+> 👉 [**下载 v2.0.1 完整离线安装包（Releases）**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.1) ｜ 📖 [**完整用户操作手册（USER_GUIDE.md）**](docs/USER_GUIDE.md)
 
 </div>
 
@@ -49,10 +49,10 @@
 </p>
 
 ### 2. 成果里程碑归并 + 数据驱动证据图 + 独立离线报告
-- **根因去重与里程碑视图**：在写入与展示两层按根因模式归并同源同类漏洞（折叠显示 `+N 处同类归并`），按 **M3 深度利用与控制 → M2 边界与鉴权突破 → M1 信息暴露与配置缺陷** 聚焦高价值突破口，并支持一键切换全量列表。
+- **根因去重与里程碑视图**：成果页与报告按同类归并漏洞（成果页折叠显示 `+N 处同类归并`；HTML 报告分组展示且保留每一条漏洞的完整复现步骤与证据）；写入时只拒收确定重复项，疑似同源项照常收录并提示 Agent，按 **M3 深度利用与控制 → M2 边界与鉴权突破 → M1 信息暴露与配置缺陷** 聚焦高价值突破口，并支持一键切换全量列表。
 - **数据驱动证据渲染（无需手动截 Burp）**：
   - 针对真实流量证据自动绘制 **Burp 风格双栏 Request / Response 数据包图**（支持高亮关键 Payload 与 2× PNG 一键导出）；
-  - 针对命令行复现步骤自动绘制 **Bash 终端证据图**；
+  - 命令行验证由沙箱采集 **真实执行的终端截图**（`sandbox-ev cmd` / `run`），不用复现步骤文字拼图；
   - 针对 XSS / 页面可见效果，通过内置沙箱无头 Chromium 拦截 `alert/confirm/prompt` 并叠加验证横幅与红框高亮，一键导出带真实截图的**独立离线 HTML / Markdown / ZIP 渗透测试报告**。
 
 <p align="center">
@@ -79,8 +79,8 @@
   <em>流量中转：内置 mihomo 内核、故障自动切换、强制断网隔离与一键实测出口公网 IP</em>
 </p>
 
-### 5. 全新 289 条内置指纹库 + 漏洞库 + 93 项开箱知识库 + 跨项目记忆库
-- **全新 289 条内置高精度指纹库**：离线消费项目流量库（零额外发包），覆盖 Web 服务器、API 网关、Java 微服务中间件、政企高频 OA/ERP（致远/泛微/用友/通达/蓝凌/若依/帆软等）、DevOps/云原生、VPN/堡垒机/安全设备、数据库/BI 及 **AI/LLM 基础设施（Ollama/Dify/FastGPT/ComfyUI/vLLM/Ray/One API 等）**，兼容导入 EHole / 0x727 Finger / Wappalyzer JSON。
+### 5. 680+ 条内置高精度指纹库 + 漏洞库 + 93 项开箱知识库 + 跨项目记忆库
+- **680+ 条内置高精度指纹库（节点侧统一识别）**：在节点流量落库时按 `host:port` 离线识别一次（零额外发包），覆盖 Web 服务器、API 网关、Java 微服务中间件、政企高频 OA/ERP（致远/泛微/用友/通达/蓝凌/若依/帆软等）、DevOps/云原生、VPN/堡垒机/安全设备、数据库/BI 及 **AI/LLM 基础设施（Ollama/Dify/FastGPT/ComfyUI/vLLM/Ray/One API 等）**，支持图标哈希与非 2xx 页面识别，并兼容导入 EHole / 0x727 Finger / Wappalyzer JSON。
 - **PoC 模板库**：支持在线同步 `nuclei-templates` 与离线增量导入，锁定保护自定义模板并自动下发至执行节点。
 - **开箱即用 93 项安全知识库**：安装包直接集成 93 项覆盖 Web/API/云原生/容器/CI-CD/移动安全/逆向/代码审计/WAF 绕过的高质量技能包，首次启动自动入库，无需手工逐个上传。
 - **信任治理记忆库**：仅将经黑板证据核对通过的实战方法沉淀为可复用经验，按 `redteam / ctf / src / general` 分区隔离，支持版本历史、回滚与开局自动播种。
@@ -112,7 +112,7 @@
 
 ```mermaid
 flowchart LR
-    Web["aiap-web<br/>Web 控制台"] -->|HTTPS / SSE| API["aiap-api<br/>REST · 模型网关 · 内嵌 Copilot<br/>漏洞库 · 289 条指纹库 · 93 项知识库"]
+    Web["aiap-web<br/>Web 控制台"] -->|HTTPS / SSE| API["aiap-api<br/>REST · 模型网关 · 内嵌 Copilot<br/>漏洞库 · 680+ 条指纹库 · 93 项知识库"]
     API --> PG[(PostgreSQL 17)]
     API -->|gRPC| Disp["aiap-dispatcher<br/>Project / Epoch 调度器<br/>内嵌 Storage gRPC"]
     Disp <-->|gRPC 双向流| Node["aiap-node<br/>SQLite 黑板 · 本地模型代理<br/>MITM 网关 · 外骨骼 · mihomo 中转<br/>记忆库 · OOB / 临时邮箱"]
@@ -132,18 +132,18 @@ flowchart LR
 - **Docker**：Docker Engine `>= 24.0` + Docker Compose v2 插件
 - **硬件建议**：控制面与单执行节点同机部署建议 `>= 8 vCPU`、`>= 16 GB RAM`、`>= 40 GB` 可用磁盘空间
 
-### 下载与一键安装（v2.0.0）
+### 下载与一键安装（v2.0.1）
 
-从 [**Releases v2.0.0**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.0) 下载所有发布文件（安装包已内置控制面镜像、amd64 执行节点包、Elden Worker 镜像、取证沙箱镜像及全部 93 项安全知识库）：
+从 [**Releases v2.0.1**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.1) 下载所有发布文件（安装包已内置控制面镜像、amd64 执行节点包、Elden Worker 镜像、取证沙箱镜像及全部 93 项安全知识库）：
 
 ```bash
 # 1. 合并分卷并校验 SHA-256 完整性
-cat aiap-control-plane-2.0.0-linux-amd64.tar.gz.part* > aiap-control-plane-2.0.0-linux-amd64.tar.gz
-sha256sum -c SHA256SUMS-2.0.0.txt
+cat aiap-control-plane-2.0.1-linux-amd64.tar.gz.part* > aiap-control-plane-2.0.1-linux-amd64.tar.gz
+sha256sum -c SHA256SUMS-2.0.1.txt
 
 # 2. 解压并运行安装脚本（首次启动自动生成随机密钥、初始化数据库并导入 93 项知识库）
-tar -xzf aiap-control-plane-2.0.0-linux-amd64.tar.gz
-cd aiap-control-plane-2.0.0-linux-amd64
+tar -xzf aiap-control-plane-2.0.1-linux-amd64.tar.gz
+cd aiap-control-plane-2.0.1-linux-amd64
 ./bin/install.sh
 ```
 
@@ -155,7 +155,7 @@ cd aiap-control-plane-2.0.0-linux-amd64
 
 > **📖 推荐阅读**：首次部署与使用请查阅 [**《AIAP 2.0 用户操作手册》**](docs/USER_GUIDE.md)，涵盖模型网关、协同 Worker、执行节点容量、项目授权范围、沙箱登录接管、行为管理、漏洞库/指纹库/知识库/记忆库、版本管理与在线升级，以及常见报错排查。
 >
-> **独立知识库包说明**：安装包内已默认集成全部 93 项技能并自动导入；Release 中额外提供的 `aiap-knowledge-base-2.0.0.tar.gz` 方便旧版本升级或单独查阅/选择性导入。
+> **独立知识库包说明**：安装包内已默认集成全部 93 项技能并自动导入；Release 中额外提供的 `aiap-knowledge-base-2.0.1.tar.gz` 方便旧版本升级或单独查阅/选择性导入。
 
 ---
 
