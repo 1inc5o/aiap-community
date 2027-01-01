@@ -80,7 +80,9 @@ AIAP's Human-in-the-Loop workflow consists of three integrated features: the **C
 - **Auth Handoff (Interactive Login Takeover)**: When a Worker hits SSO, CAPTCHA, SMS OTP, or MFA, it raises an **Auth Handoff** request in the top notification bar. Click **Open Sandbox Login** (`打开沙箱登录`) to complete authentication manually in the built-in browser and save Cookies/Tokens — the Worker automatically resumes with the authenticated session.
 - **Pending Requests & Notifications**:
   - The pending-items strip at the top of Copilot supports one-click **Collapse / Expand** (`收起 / 展开`) and **Dismiss All** (`全部忽略`) so it never obscures chat output.
+  - **Dismiss All** only clears reminders (finding review, auto-pause, start failure, node offline). Login handoffs, Worker questions, and model failures need your answer, so they stay until you handle them one by one.
   - The top-bar notification dropdown supports **Click-to-Mark-Read**, **Mark All Read** (`一键已读`), and **Dismiss All** (`全部忽略`). Manually paused or completed projects no longer generate stale review prompts.
+  - After a manual pause, login handoffs and Worker questions stay open and do not expire, so you can fetch an account and answer later. Answering does not start the project; Workers use the answer once you click Start.
 
 ---
 
@@ -120,16 +122,16 @@ Go to **Operations → Projects** (`作业 → 项目`) and click **New Project*
 
 ## 7. Behavior Management & Sample Budget (Settings → Behavior)
 
-Go to **System → Settings → Behavior Management** (`系统 → 设置 → 行为管理`) to inspect or tune Elden Worker runtime guardrails (**all 7 rules are enabled by default**; changes apply to newly started Workers):
+Go to **System → Settings → Behavior Management** (`系统 → 设置 → 行为管理`) to inspect or tune Elden Worker runtime guardrails (changes apply to newly started Workers):
 
 | Rule | Default | Description |
 | --- | --- | --- |
 | **Reasoner Skill Catalog** | Enabled | Exposes the platform skill catalog to Reasoner for global planning |
 | **Opening Experience Seeding** | Enabled | Automatically retrieves up to 3 relevant playbooks from Experience Memory at mission start |
-| **Evidence Verification** | Enabled | Validates referenced `traffic:` and `file:` evidence in real time before committing Facts/Findings |
-| **Coverage Ledger** | Enabled | Requires explicit conclusions for every in-scope asset before mission wrap-up |
-| **Repetition Steering** | Enabled | Injects a corrective steering hint when identical tool calls repeat within a window (default threshold: `5`) |
-| **Sample Execution Budget** | Enabled | Caps untrusted sample execution per project; default: **10 runs / 30 minutes / 1024 KB context** (`0` = unlimited) |
+| **Evidence Verification** | Disabled | Validates referenced `traffic:` and `file:` evidence in real time before committing Facts/Findings |
+| **Coverage Ledger** | Disabled | Requires explicit conclusions for every in-scope asset before mission wrap-up |
+| **Repetition Steering** | Disabled | Injects a corrective steering hint when identical tool calls repeat within a window (default threshold: `5`) |
+| **Sample Execution Budget** | Enabled | Caps untrusted sample execution per project; default: **40 runs / 60 minutes / 1024 KB context** (`0` = unlimited) |
 | **Project-Local New Memory** | Enabled | Newly distilled experiences stay scoped to the current project until verified or promoted globally |
 
 ---
@@ -141,13 +143,14 @@ To mask the source IP of your execution node or route traffic through a specific
 1. Paste a Clash/Mihomo subscription URL or upload a YAML profile and fetch the node list.
 2. Choose an exit node and enable **Egress Relay** (enabling **Auto Failover** is recommended).
 3. Click **Probe Exit IP** (`实测出口 IP`) to verify the live public IP address and geolocation exiting through the relay.
-4. **Real-IP Leak Prevention**: Whenever Egress Relay is enabled in Docker mode — regardless of whether Strict Scope is on — the Execution Node automatically places project Workers and Sandboxes onto an internal-only isolated network, forcing every outbound connection through the Project Gateway → `mihomo` core so raw-socket tools (`curl`, `nuclei`, `sqlmap`, `nmap`, `nc`) can never leak the host's real IP.
+4. **Real-IP Leak Prevention**: Whenever Egress Relay is enabled in Docker mode — regardless of whether Strict Scope is on — the Execution Node automatically places project Workers and Sandboxes onto an internal-only isolated network, forcing every outbound connection through the Project Gateway → `mihomo` core so raw-socket tools (`curl`, `nuclei`, `sqlmap`, `nmap`, `nc`) can never leak the host's real IP. Project containers that cannot be isolated are stopped, and the toggle reports it.
+5. **Effect on testing**: While the relay is on, UDP, ICMP, and raw-socket scans do not work, and a port only counts as open once the target actually returns data, so broad port sweeps are unreliable. Workers are told about this. Turn the relay off before running a port survey.
 
 ---
 
 ## 9. Infrastructure & Capability Libraries (Vuln DB / KB / Memory / MCP / OOB / Mailbox)
 
-- **Vulnerability Library (`漏洞库`)**: Preloaded with **289 high-precision fingerprint rules** (enterprise OA/ERP, Java middleware, DevOps, security gateways, AI/LLM stacks) and a PoC template library supporting online sync and incremental offline bundle imports, automatically synced to Execution Nodes.
+- **Vulnerability Library (`漏洞库`)**: Preloaded with **680+ high-precision fingerprint rules** (enterprise OA/ERP, Java middleware, DevOps, security gateways, AI/LLM stacks) and a PoC template library supporting online sync and incremental offline bundle imports, automatically synced to Execution Nodes. Fingerprint rules are synced too: nodes use them to identify the traffic passing through the gateway, and the asset list shows the tech stack per port. Adding or disabling a rule re-identifies past traffic.
 - **Knowledge Base (`知识库`)**: Pre-bundled with **93 ready-to-use security skills** (auto-seeded on first boot). Administrators can upload custom `.zip` skill packages or toggle skills on/off at any time.
 - **Experience Memory (`记忆库`)**: Stores evidence-verified offensive playbooks organized by mode (`redteam / src / ctf / general`), supporting search, version history & rollback, and one-click cross-project promotion.
 - **MCP Servers (`MCP & Tools`)**: Register external Streamable HTTP / SSE MCP servers and selectively attach them to projects for Worker tool calls.
@@ -158,8 +161,8 @@ To mask the source IP of your execution node or route traffic through a specific
 ## 10. Finding Verification, Visual Evidence Cards & Report Export
 
 - **Independent Blind Verification**: Whenever an Explorer reports a high-value vulnerability, the platform dispatches an independent **Verifier** to reproduce and classify it (`verified / failed / inconclusive`), automatically consolidating duplicate/same-root-cause findings into **M3 / M2 / M1** attack milestones.
-- **Rich Visual Evidence**: Finding detail pages automatically render **Burp-style HTTP Request/Response packet cards**, **Bash terminal output cards**, and **Headless Chromium live screenshots** (e.g., XSS alert interception or unauthorized admin panels).
-- **Report Export**: Export **self-contained offline HTML reports**, **Markdown reports**, or **ZIP bundles** with embedded vector/real-world evidence images — ready for direct delivery with zero external image hosting required.
+- **Rich Visual Evidence**: Finding detail pages automatically render **Burp-style HTTP Request/Response packet cards**, **terminal screenshots of real sandbox executions**, and **Headless Chromium live screenshots** (e.g., XSS alert interception or unauthorized admin panels). Commands and output written in the reproduction steps are shown as plain text only, and a `verified` verdict must cite evidence the platform can look up (traffic, workspace file, sample run, or OOB record).
+- **Report Export**: Export **self-contained offline HTML reports**, **Markdown reports**, or **ZIP bundles** with embedded vector/real-world evidence images — ready for direct delivery with zero external image hosting required. The HTML report groups findings of the same class on the same host; every finding in a group keeps its own reproduction steps and evidence.
 
 ---
 
@@ -173,15 +176,17 @@ Located at the bottom of the left sidebar under **System → Version Management*
   - Quota: up to **3 Execution Nodes** and a **node capacity cap of 10 per node**, with full access to the Elden engine, built-in sandbox, MITM traffic capture, vulnerability/fingerprint/knowledge libraries, Copilot, and egress relay.
 - **Internal Edition (Frontier Feature Preview — stabilized capabilities are synced back to Community Edition)**:
   - Copy your instance's **Machine ID** (`本机指纹`) from the Version Management page, then paste your `AIAP1.xxxxx.yyyyy` license string or upload a `.lic` file and click **Verify & Activate** (`验证并激活`).
-  - Verified completely offline via embedded Ed25519 public key (no phone-home required). Unlocks unlimited execution nodes, unlimited node capacity, and licensed early-access `features`. Upon expiry, quotas gracefully fall back to Community defaults without losing any data.
+  - Verified completely offline via embedded Ed25519 public key (no phone-home required). Raises the node count and per-node capacity limits as licensed; connected nodes pick up the change within seconds, without reconnecting. The `features` listed in a license are informational only.
+  - When a license expires or is removed, quotas fall back to Community defaults and no data is lost. Enrolled nodes keep working; nodes configured above `10` are scheduled up to `10` (running Workers are not stopped) and the Execution Nodes page says so. Importing a license again restores the configured value.
 
 ### 11.2 Online Update Check & Safe Upgrade
 1. Click **Check for Updates** (`检查更新`) to query the release repository (defaults to `1inc5o/aiap-community`; configurable to an internal mirror in Source Settings).
-2. When a newer release is available, click **Download & Verify Package in Background** (`后台下载并校验安装包`). The Control Plane downloads all split archive parts, merges them automatically, verifies strict `SHA-256` checksums against `SHA256SUMS-*.txt`, and saves the verified tarball to `./upgrades/` on the Control Plane host.
-3. Run the host upgrade command shown on screen (preserves your PostgreSQL database and `.env` configuration automatically):
+2. When a newer release is available, click **Download & Verify Package in Background** (`后台下载并校验安装包`). The Control Plane downloads the package for its own architecture (joining split parts automatically), checks its SHA-256 against `SHA256SUMS-*.txt` or `*.sha256` from the release, and saves it to `./upgrades/<tag>/` on the Control Plane host. If the release has no checksum file, the file does not list the package, or the checksum differs, the download fails and no upgrade command is shown.
+3. Run the command shown on screen from the Control Plane installation directory on the host (root on Linux). It checks the SHA-256 once more and preserves your PostgreSQL database and `.env` configuration:
    ```bash
-   ./bin/apply-upgrade.sh ./upgrades/aiap-control-plane-<VERSION>-linux-amd64.tar.gz
+   ./bin/apply-upgrade.sh upgrades/v<VERSION>/aiap-control-plane-<VERSION>-linux-amd64.tar.gz
    ```
+   The same command works for a package you downloaded yourself: put the release's checksum file next to it. Old packages under `./upgrades/` can be deleted after the upgrade.
 
 ---
 
@@ -196,9 +201,9 @@ Located at the bottom of the left sidebar under **System → Version Management*
 3. **HTTP 403 error when raising a node's capacity above 10**
    - Community Edition caps per-node capacity at `10` and total nodes at `3`. Import an Internal Edition License under **System → Version Management** (`系统 → 版本管理`) to lift these limits.
 4. **How do I merge the split offline installer archives and verify integrity?**
-   - Place all `.part*` files and `SHA256SUMS-2.0.0.txt` in the same directory and run:
+   - Place all `.part*` files and `SHA256SUMS-2.0.1.txt` in the same directory and run:
      ```bash
-     cat aiap-control-plane-2.0.0-linux-amd64.tar.gz.part* > aiap-control-plane-2.0.0-linux-amd64.tar.gz
-     sha256sum -c SHA256SUMS-2.0.0.txt
+     cat aiap-control-plane-2.0.1-linux-amd64.tar.gz.part* > aiap-control-plane-2.0.1-linux-amd64.tar.gz
+     sha256sum -c SHA256SUMS-2.0.1.txt
      ```
    - Confirm every entry reports `OK`, then extract and execute `./bin/install.sh`.
