@@ -6,14 +6,14 @@
 
 **Pure-Go Single-Binary Elden Agent Engine · Multi-Role Blackboard Coordination · Per-Project Simulation & Forensics Sandbox · Full-Traffic MITM & Leak-Proof Egress Relay · Cross-Project Experience Memory**
 
-![Version](https://img.shields.io/badge/Release-v2.0.1-10B981?style=flat-square)
+![Version](https://img.shields.io/badge/Release-v2.0.2-10B981?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-Linux%20amd64%20(Docker)-00ADD8?style=flat-square)
 ![Engine](https://img.shields.io/badge/Agent%20Engine-Elden%20(Pure%20Go)-F97316?style=flat-square)
 ![Distribution](https://img.shields.io/badge/Distribution-Offline%20Installer-6366F1?style=flat-square)
 
 > This repository is the **official public distribution channel for AIAP 2.0 offline installers** (pure hardened offline installers, built-in knowledge base, and documentation only — no source code is hosted here).
 >
-> 👉 [**Download v2.0.1 Offline Installer (Releases)**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.1) ｜ 📖 [**Complete User Guide (USER_GUIDE.en.md)**](docs/USER_GUIDE.en.md)
+> 👉 [**Download v2.0.2 Offline Installer (Releases)**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.2) ｜ 📖 [**Complete User Guide (USER_GUIDE.en.md)**](docs/USER_GUIDE.en.md)
 
 </div>
 
@@ -132,18 +132,18 @@ flowchart LR
 - **Docker**: Docker Engine `>= 24.0` + Docker Compose v2 plugin
 - **Hardware**: For single-host Control Plane + Execution Node deployment, `>= 8 vCPU`, `>= 16 GB RAM`, and `>= 40 GB` free disk space are recommended
 
-### Download & One-Command Install (`v2.0.1`)
+### Download & One-Command Install (`v2.0.2`)
 
-Download all release artifacts from [**Releases v2.0.1**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.1) (the installer bundles all Control Plane images, the `amd64` Execution Node package, the Elden Worker image, the Forensics Sandbox image, and all 93 security skills):
+Download all release artifacts from [**Releases v2.0.2**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.2) (the installer bundles all Control Plane images, the `amd64` Execution Node package, the Elden Worker image, the Forensics Sandbox image, and all 93 security skills):
 
 ```bash
 # 1. Merge split archives and verify SHA-256 checksums
-cat aiap-control-plane-2.0.1-linux-amd64.tar.gz.part* > aiap-control-plane-2.0.1-linux-amd64.tar.gz
-sha256sum -c SHA256SUMS-2.0.1.txt
+cat aiap-control-plane-2.0.2-linux-amd64.tar.gz.part* > aiap-control-plane-2.0.2-linux-amd64.tar.gz
+sha256sum -c SHA256SUMS-2.0.2.txt
 
 # 2. Extract and run the installer (auto-generates random secrets, initializes DB, and seeds 93 skills)
-tar -xzf aiap-control-plane-2.0.1-linux-amd64.tar.gz
-cd aiap-control-plane-2.0.1-linux-amd64
+tar -xzf aiap-control-plane-2.0.2-linux-amd64.tar.gz
+cd aiap-control-plane-2.0.2-linux-amd64
 ./bin/install.sh
 ```
 
@@ -155,7 +155,7 @@ After installation, follow these 4 steps to launch your first autonomous pentest
 
 > **📖 Recommended Reading**: New users should read the [**AIAP 2.0 User Guide**](docs/USER_GUIDE.en.md), covering model gateways, Sidecar Worker (Copilot) setup, node capacity, target scope & sandbox auth handoff, behavior management, vulnerability/fingerprint/skill/memory libraries, online upgrades, and troubleshooting.
 >
-> **Standalone Knowledge Base Archive**: All 93 skills are pre-bundled and auto-imported by the installer. `aiap-knowledge-base-2.0.1.tar.gz` is provided separately in the Release for upgrading older instances or selective import.
+> **Standalone Knowledge Base Archive**: All 93 skills are pre-bundled and auto-imported by the installer. `aiap-knowledge-base-2.0.2.tar.gz` is provided separately in the Release for upgrading older instances or selective import.
 
 ---
 

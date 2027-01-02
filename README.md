@@ -6,14 +6,14 @@
 
 **纯 Go 单二进制 Elden Agent 引擎 · 多角色黑板协同 · 项目内置仿真取证沙箱 · 全流量 MITM 与防泄露中转 · 跨项目经验记忆库**
 
-![Version](https://img.shields.io/badge/Release-v2.0.1-10B981?style=flat-square)
+![Version](https://img.shields.io/badge/Release-v2.0.2-10B981?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-Linux%20amd64%20(Docker)-00ADD8?style=flat-square)
 ![Engine](https://img.shields.io/badge/Agent%20Engine-Elden%20(Pure%20Go)-F97316?style=flat-square)
 ![Distribution](https://img.shields.io/badge/Distribution-Offline%20Installer-6366F1?style=flat-square)
 
 > 本仓库为 **AIAP 2.0 官方离线安装包公开分发仓库**（仅发布纯净离线安装包、内置知识库与使用文档，不包含平台源码）。
 >
-> 👉 [**下载 v2.0.1 完整离线安装包（Releases）**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.1) ｜ 📖 [**完整用户操作手册（USER_GUIDE.md）**](docs/USER_GUIDE.md)
+> 👉 [**下载 v2.0.2 完整离线安装包（Releases）**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.2) ｜ 📖 [**完整用户操作手册（USER_GUIDE.md）**](docs/USER_GUIDE.md)
 
 </div>
 
@@ -132,18 +132,18 @@ flowchart LR
 - **Docker**：Docker Engine `>= 24.0` + Docker Compose v2 插件
 - **硬件建议**：控制面与单执行节点同机部署建议 `>= 8 vCPU`、`>= 16 GB RAM`、`>= 40 GB` 可用磁盘空间
 
-### 下载与一键安装（v2.0.1）
+### 下载与一键安装（v2.0.2）
 
-从 [**Releases v2.0.1**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.1) 下载所有发布文件（安装包已内置控制面镜像、amd64 执行节点包、Elden Worker 镜像、取证沙箱镜像及全部 93 项安全知识库）：
+从 [**Releases v2.0.2**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.2) 下载所有发布文件（安装包已内置控制面镜像、amd64 执行节点包、Elden Worker 镜像、取证沙箱镜像及全部 93 项安全知识库）：
 
 ```bash
 # 1. 合并分卷并校验 SHA-256 完整性
-cat aiap-control-plane-2.0.1-linux-amd64.tar.gz.part* > aiap-control-plane-2.0.1-linux-amd64.tar.gz
-sha256sum -c SHA256SUMS-2.0.1.txt
+cat aiap-control-plane-2.0.2-linux-amd64.tar.gz.part* > aiap-control-plane-2.0.2-linux-amd64.tar.gz
+sha256sum -c SHA256SUMS-2.0.2.txt
 
 # 2. 解压并运行安装脚本（首次启动自动生成随机密钥、初始化数据库并导入 93 项知识库）
-tar -xzf aiap-control-plane-2.0.1-linux-amd64.tar.gz
-cd aiap-control-plane-2.0.1-linux-amd64
+tar -xzf aiap-control-plane-2.0.2-linux-amd64.tar.gz
+cd aiap-control-plane-2.0.2-linux-amd64
 ./bin/install.sh
 ```
 
@@ -155,7 +155,7 @@ cd aiap-control-plane-2.0.1-linux-amd64
 
 > **📖 推荐阅读**：首次部署与使用请查阅 [**《AIAP 2.0 用户操作手册》**](docs/USER_GUIDE.md)，涵盖模型网关、协同 Worker、执行节点容量、项目授权范围、沙箱登录接管、行为管理、漏洞库/指纹库/知识库/记忆库、版本管理与在线升级，以及常见报错排查。
 >
-> **独立知识库包说明**：安装包内已默认集成全部 93 项技能并自动导入；Release 中额外提供的 `aiap-knowledge-base-2.0.1.tar.gz` 方便旧版本升级或单独查阅/选择性导入。
+> **独立知识库包说明**：安装包内已默认集成全部 93 项技能并自动导入；Release 中额外提供的 `aiap-knowledge-base-2.0.2.tar.gz` 方便旧版本升级或单独查阅/选择性导入。
 
 ---
 
