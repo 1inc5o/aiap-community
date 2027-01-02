@@ -201,9 +201,9 @@ Located at the bottom of the left sidebar under **System → Version Management*
 3. **HTTP 403 error when raising a node's capacity above 10**
    - Community Edition caps per-node capacity at `10` and total nodes at `3`. Import an Internal Edition License under **System → Version Management** (`系统 → 版本管理`) to lift these limits.
 4. **How do I merge the split offline installer archives and verify integrity?**
-   - Place all `.part*` files and `SHA256SUMS-2.0.1.txt` in the same directory and run:
+   - Place all `.part*` files and `SHA256SUMS-2.0.2.txt` in the same directory and run:
      ```bash
-     cat aiap-control-plane-2.0.1-linux-amd64.tar.gz.part* > aiap-control-plane-2.0.1-linux-amd64.tar.gz
-     sha256sum -c SHA256SUMS-2.0.1.txt
+     cat aiap-control-plane-2.0.2-linux-amd64.tar.gz.part* > aiap-control-plane-2.0.2-linux-amd64.tar.gz
+     sha256sum -c SHA256SUMS-2.0.2.txt
      ```
    - Confirm every entry reports `OK`, then extract and execute `./bin/install.sh`.

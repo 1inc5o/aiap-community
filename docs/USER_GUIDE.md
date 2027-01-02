@@ -201,9 +201,9 @@ AIAP 的人机协同功能包含三部分：**右侧对话面板（Copilot）**�
 3. **调高执行节点容量时提示 403 超出授权上限**
    - 社区版单节点容量上限为 `10`；如需更高容量或接入超过 3 个节点，请在左侧栏 **「系统 → 版本管理」** 导入内部版 License。
 4. **离线安装包如何合并分片与校验完整性？**
-   - 下载 Release 中的全部 `.part*` 文件与 `SHA256SUMS-2.0.1.txt` 到同一目录，执行：
+   - 下载 Release 中的全部 `.part*` 文件与 `SHA256SUMS-2.0.2.txt` 到同一目录，执行：
      ```bash
-     cat aiap-control-plane-2.0.1-linux-amd64.tar.gz.part* > aiap-control-plane-2.0.1-linux-amd64.tar.gz
-     sha256sum -c SHA256SUMS-2.0.1.txt
+     cat aiap-control-plane-2.0.2-linux-amd64.tar.gz.part* > aiap-control-plane-2.0.2-linux-amd64.tar.gz
+     sha256sum -c SHA256SUMS-2.0.2.txt
      ```
    - 确认输出 `OK` 后解压并运行 `./bin/install.sh`。
