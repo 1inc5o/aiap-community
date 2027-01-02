@@ -11,7 +11,7 @@
 ![Engine](https://img.shields.io/badge/Agent%20Engine-Elden%20(Pure%20Go)-F97316?style=flat-square)
 ![Distribution](https://img.shields.io/badge/Distribution-Offline%20Installer-6366F1?style=flat-square)
 
-> This repository is the **official public distribution channel for AIAP 2.0 offline installers** (pure hardened offline installers, built-in knowledge base, and documentation only — no source code is hosted here).
+> This repository is the **official public distribution channel for AIAP 2.0 offline installers** (official offline installers, built-in knowledge base, and documentation only — no source code is hosted here).
 >
 > 👉 [**Download v2.0.2 Offline Installer (Releases)**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.2) ｜ 📖 [**Complete User Guide (USER_GUIDE.en.md)**](docs/USER_GUIDE.en.md)
 

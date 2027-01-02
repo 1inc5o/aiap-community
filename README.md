@@ -11,7 +11,7 @@
 ![Engine](https://img.shields.io/badge/Agent%20Engine-Elden%20(Pure%20Go)-F97316?style=flat-square)
 ![Distribution](https://img.shields.io/badge/Distribution-Offline%20Installer-6366F1?style=flat-square)
 
-> 本仓库为 **AIAP 2.0 官方离线安装包公开分发仓库**（仅发布纯净离线安装包、内置知识库与使用文档，不包含平台源码）。
+> 本仓库为 **AIAP 2.0 官方离线安装包公开分发仓库**（仅发布离线安装包、内置知识库与使用文档，不包含平台源码）。
 >
 > 👉 [**下载 v2.0.2 完整离线安装包（Releases）**](https://github.com/1inc5o/aiap-community/releases/tag/v2.0.2) ｜ 📖 [**完整用户操作手册（USER_GUIDE.md）**](docs/USER_GUIDE.md)
 
